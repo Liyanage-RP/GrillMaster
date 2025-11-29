@@ -1,0 +1,18 @@
+{
+  "name": "grillmaster-pos",
+  "version": "1.0.0",
+  "description": "GrillMaster POS System",
+  "scripts": {
+    "start": "http-server -p 5500 -o",
+    "dev": "http-server -p 5500 -o"
+  },
+  "keywords": [
+    "pos",
+    "restaurant"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

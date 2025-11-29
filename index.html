@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GrillMaster POS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>GrillMaster</h1>
+      <p class="tag">Fast. Fresh. Tasty.</p>
+    </div>
+    <nav class="nav-actions">
+      <button id="tab-menu" class="tab-btn active" data-tab="menu">Menu</button>
+      <button id="tab-customers" class="tab-btn" data-tab="customers">Customers</button>
+      <button id="tab-orders" class="tab-btn" data-tab="orders">Orders</button>
+      <button id="tab-products" class="tab-btn" data-tab="products">Products</button>
+      <input id="search" placeholder="Search items..." />
+    </nav>
+  </header>
+
+  <main class="container">
+   
+    <section id="menu" class="tab-panel">
+      <aside class="menu-left">
+        <div class="categories">
+          <button class="cat-btn active" data-cat="burgers">Burgers</button>
+          <button class="cat-btn" data-cat="sides">Fries & Sides</button>
+          <button class="cat-btn" data-cat="drinks">Drinks</button>
+        </div>
+        <div id="products-list" class="products-list"></div>
+      </aside>
+
+      <aside class="cart-right">
+        <div class="cart-header">
+          <h2>Cart</h2>
+          <div id="customer-select-wrapper">
+            <select id="customer-select"><option value="">Walk-in</option></select>
+          </div>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-summary">
+          <div class="line"><span>Subtotal</span><span id="subtotal">0.00</span></div>
+          <div class="line"><span>Tax (8%)</span><span id="tax">0.00</span></div>
+          <div class="line total"><span>Total</span><span id="total">0.00</span></div>
+          <div class="actions">
+            <button id="clear-cart" class="btn ghost">Clear</button>
+            <button id="place-order" class="btn primary">Place Order</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    
+    <section id="customers" class="tab-panel hidden">
+      <div class="panel">
+        <h2>Customers</h2>
+        <form id="customer-form" class="form-inline">
+          <input id="cust-name" placeholder="Name" required />
+          <input id="cust-phone" placeholder="Phone" />
+          <button class="btn" type="submit">Add / Update</button>
+          <button class="btn ghost" id="cust-clear" type="button">Clear</button>
+        </form>
+        <div id="customers-list"></div>
+      </div>
+    </section>
+
+  
+    <section id="orders" class="tab-panel hidden">
+      <div class="panel">
+        <h2>Orders</h2>
+        <div class="orders-actions">
+          <button id="export-sales" class="btn">Export CSV (Sales)</button>
+        </div>
+        <div id="orders-list"></div>
+      </div>
+    </section>
+
+    
+    <section id="products" class="tab-panel hidden">
+      <div class="panel">
+        <h2>Products</h2>
+        <form id="product-form" class="form-inline">
+          <input id="prod-name" placeholder="Name" required />
+          <input id="prod-price" type="number" placeholder="Price" required step="0.01" />
+          <select id="prod-cat">
+            <option value="burgers">Burgers</option>
+            <option value="sides">Sides</option>
+            <option value="drinks">Drinks</option>
+          </select>
+        
+          <button class="btn" type="submit">Add / Update</button>
+          <button class="btn ghost" id="prod-clear" type="button">Clear</button>
+        </form>
+        <div id="products-admin-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
